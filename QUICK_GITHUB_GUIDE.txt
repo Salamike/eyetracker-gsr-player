@@ -1,0 +1,77 @@
+═══════════════════════════════════════════════════════════
+  БЫСТРАЯ ИНСТРУКЦИЯ: Публикация на GitHub
+═══════════════════════════════════════════════════════════
+
+📋 ЧТО УЖЕ ГОТОВО:
+  ✅ requirements.txt — список библиотек
+  ✅ setup_and_run.bat — автоустановка для Windows
+  ✅ README.md — полная документация
+  ✅ .gitignore — исключения для Git
+  ✅ GITHUB_SETUP.md — подробная инструкция
+
+═══════════════════════════════════════════════════════════
+
+🚀 БЫСТРЫЙ СТАРТ (5 минут):
+
+1️⃣ Создайте репозиторий на GitHub:
+   • Зайдите на https://github.com
+   • Нажмите "New" (зелёная кнопка)
+   • Имя: eyetracker-gsr-player
+   • НЕ добавляйте README (он уже есть!)
+   • Нажмите "Create repository"
+
+2️⃣ Откройте терминал в папке проекта:
+   cd "E:\HSE\EyeTracker + GSR"
+
+3️⃣ Выполните команды (замените YOUR_USERNAME):
+
+   git init
+   git add .
+   git commit -m "Initial commit: Eye Tracking + GSR Player"
+   git branch -M main
+   git remote add origin https://github.com/YOUR_USERNAME/eyetracker-gsr-player.git
+   git push -u origin main
+
+4️⃣ Готово! Проект на GitHub:
+   https://github.com/YOUR_USERNAME/eyetracker-gsr-player
+
+═══════════════════════════════════════════════════════════
+
+📥 КАК УСТАНОВИТЬ (для других пользователей):
+
+Windows:
+  git clone https://github.com/YOUR_USERNAME/eyetracker-gsr-player.git
+  cd eyetracker-gsr-player
+  setup_and_run.bat
+
+Linux/macOS:
+  git clone https://github.com/YOUR_USERNAME/eyetracker-gsr-player.git
+  cd eyetracker-gsr-player
+  conda create -n eyetracker_gsr python=3.9 -y
+  conda activate eyetracker_gsr
+  pip install -r requirements.txt
+  cd eyetracker_gsr_player
+  python main.py
+
+═══════════════════════════════════════════════════════════
+
+🔄 ОБНОВЛЕНИЕ ПРОЕКТА:
+
+После изменений в коде:
+  git add .
+  git commit -m "Описание изменений"
+  git push
+
+═══════════════════════════════════════════════════════════
+
+❓ ПРОБЛЕМЫ:
+
+• "git not found" → Установите Git: https://git-scm.com/
+• Нужен токен → GitHub → Settings → Developer settings → 
+  Personal access tokens → Generate new token
+
+═══════════════════════════════════════════════════════════
+
+📖 Подробная инструкция: GITHUB_SETUP.md
+
+═══════════════════════════════════════════════════════════

@@ -1,0 +1,92 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude
+.claude/
+
+# Project specific
+config.txt
+*.mp4
+video_*/
+
+# Data files (большие файлы данных не коммитим)
+*.csv
+*.vhdr
+*.vmrk
+*.eeg
+photos/
+gsr/
+
+# Exported files
+*.png
+*.jpg
+*.jpeg
+*.jfif
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Temporary documentation (не нужны в репозитории)
+BASELINE_*.md
+CHANGELOG*.md
+CHECKLIST.md
+FILTERED_*.md
+FILTERING_*.md
+FINAL_*.md
+FIX_*.md
+IMPROVED_*.md
+OPTIMIZATION_*.md
+WHERE_*.md
+INTEGRATION_files/
+INTEGRATION.md
+task.md
+run_player.bat
+environment.yml
+
+# Archive files
+*.zip
+
+# Temporary text files
+Промт*.txt
+инструкция.md
+
+# Оставляем только основные файлы документации:
+# README.md, GITHUB_SETUP.md, QUICK_GITHUB_GUIDE.txt,
+# PROJECT_STRUCTURE.md, INSTALLATION.md, QUICKSTART.md
