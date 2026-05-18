@@ -142,6 +142,14 @@ echo.
 echo [4/4] Starting application...
 echo.
 
+REM Очистка Python кеша для предотвращения проблем со старыми путями
+if exist "eyetracker_gsr_player\__pycache__" (
+    echo Cleaning Python cache...
+    rmdir /s /q "eyetracker_gsr_player\__pycache__"
+    echo Cache cleaned.
+    echo.
+)
+
 REM Запуск приложения с передачей всех аргументов
 python eyetracker_gsr_player\main.py %*
 

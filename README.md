@@ -148,6 +148,20 @@ eyetracker-gsr-player/
 
 ## Решение проблем
 
+### Плеер ищет файлы по старым путям
+Если после клонирования проекта или переноса на другой компьютер плеер ищет файлы по несуществующим путям:
+
+**Причина:** Закешированные `.pyc` файлы в `__pycache__` содержат старые пути.
+
+**Решение:**
+```bash
+# Удалите кеш Python
+rm -rf eyetracker_gsr_player/__pycache__
+
+# Или запустите setup_and_run.bat — он автоматически очищает кеш
+setup_and_run.bat
+```
+
 ### "Conda not found"
 Установите Anaconda или Miniconda:
 https://www.anaconda.com/products/distribution
