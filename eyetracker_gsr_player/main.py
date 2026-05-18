@@ -29,14 +29,19 @@ from synchronizer import DataSynchronizer
 from player_gui import PlayerWindow
 
 
-def parse_arguments():
-    """Парсинг аргументов командной строки."""
+def parse_arguments(config_paths=None):
+    """
+    Парсинг аргументов командной строки.
+
+    Args:
+        config_paths: Словарь с путями из config.txt (если существует)
+    """
     parser = argparse.ArgumentParser(
         description='Eye Tracking & GSR Visualization Player',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Примеры использования:
-    # Запуск с параметрами по умолчанию
+    # Запуск с параметрами из config.txt (если существует)
     python main.py
 
     # Запуск с пользовательскими путями
@@ -50,28 +55,31 @@ def parse_arguments():
         """
     )
 
-    # Определение базового пути (папка проекта)
-    base_path = Path(__file__).parent.parent
+    # Если есть config, используем пути оттуда, иначе None (будет показан диалог)
+    default_eyetracking = config_paths.get('eyetracking') if config_paths else None
+    default_fixations = config_paths.get('fixations') if config_paths else None
+    default_gsr = config_paths.get('gsr') if config_paths else None
+    default_photos = config_paths.get('photos') if config_paths else None
 
     parser.add_argument(
         '--eyetracking',
         type=str,
-        default=str(base_path / 'User 2_all_gaze.csv'),
-        help='Путь к CSV файлу айтрекинга (по умолчанию: User 2_all_gaze.csv)'
+        default=default_eyetracking,
+        help='Путь к CSV файлу айтрекинга (по умолчанию: из config.txt)'
     )
 
     parser.add_argument(
         '--gsr',
         type=str,
-        default=str(base_path / 'gsr' / 'NeoRec_2026-05-12_17-45-08.vhdr'),
-        help='Путь к .vhdr файлу GSR (по умолчанию: gsr/NeoRec_2026-05-12_17-45-08.vhdr)'
+        default=default_gsr,
+        help='Путь к .vhdr файлу GSR (по умолчанию: из config.txt)'
     )
 
     parser.add_argument(
         '--photos',
         type=str,
-        default=str(base_path / 'photos'),
-        help='Путь к папке с изображениями (по умолчанию: photos/)'
+        default=default_photos,
+        help='Путь к папке с изображениями (по умолчанию: из config.txt)'
     )
 
     parser.add_argument(
@@ -92,8 +100,8 @@ def parse_arguments():
     parser.add_argument(
         '--fixations',
         type=str,
-        default=str(base_path / 'User 2_fixations.csv'),
-        help='Путь к CSV файлу с фиксациями (по умолчанию: User 2_fixations.csv)'
+        default=default_fixations,
+        help='Путь к CSV файлу с фиксациями (по умолчанию: из config.txt)'
     )
 
     return parser.parse_args()
@@ -273,7 +281,10 @@ def main():
 
     # Если конфиг пустой или не существует - показываем диалог выбора файлов
     if config_paths is None:
-        print("Config file not found or empty. Opening file chooser dialog...")
+        print("\n" + "="*60)
+        print("CONFIG NOT FOUND")
+        print("="*60)
+        print("Config file not found. Opening file chooser dialog...")
         dialog = FileChooserDialog()
         if dialog.exec_() != FileChooserDialog.Accepted:
             print("File selection cancelled. Exiting.")
@@ -281,41 +292,28 @@ def main():
 
         # Сохраняем выбранные пути
         config_paths = dialog.get_paths()
-        # Создаём временный объект для сохранения конфига
         config_file = Path(__file__).parent / 'config.txt'
         with open(config_file, 'w', encoding='utf-8') as f:
             f.write(f"eyetracking={config_paths['eyetracking']}\n")
             f.write(f"fixations={config_paths['fixations']}\n")
             f.write(f"gsr={config_paths['gsr']}\n")
             f.write(f"photos={config_paths['photos']}\n")
+        print("Config saved successfully!")
 
-        print("Config saved. Restarting with selected files...")
+    # Парсинг аргументов с путями из конфига
+    args = parse_arguments(config_paths)
 
-        # Перезапускаем с новыми путями
-        import subprocess
-        python_exe = sys.executable
-        main_script = str(Path(__file__))
+    # Если пути всё ещё None (не было ни конфига, ни аргументов командной строки)
+    if args.eyetracking is None or args.gsr is None or args.photos is None:
+        print("\nERROR: No file paths provided. Please use --eyetracking, --gsr, and --photos arguments.")
+        sys.exit(1)
 
-        cmd = [
-            python_exe,
-            main_script,
-            '--eyetracking', config_paths['eyetracking'],
-            '--fixations', config_paths['fixations'],
-            '--gsr', config_paths['gsr'],
-            '--photos', config_paths['photos']
-        ]
-
-        subprocess.Popen(cmd)
-        sys.exit(0)
-
-    # Парсинг аргументов
-    args = parse_arguments()
-
-    print("="*60)
+    print("\n" + "="*60)
     print("EYE TRACKING & GSR VISUALIZATION PLAYER")
     print("="*60)
     print(f"\nПараметры запуска:")
     print(f"  Айтрекинг: {args.eyetracking}")
+    print(f"  Фиксации: {args.fixations}")
     print(f"  GSR: {args.gsr}")
     print(f"  Изображения: {args.photos}")
     print(f"  Baseline: {args.baseline}s")
@@ -325,6 +323,7 @@ def main():
     valid, error_msg = validate_paths(args)
     if not valid:
         print(f"\nОШИБКА: {error_msg}")
+        print("\nПути из config.txt некорректны. Удалите config.txt и запустите заново.")
         sys.exit(1)
 
     # Загрузка данных
