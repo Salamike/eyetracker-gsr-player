@@ -2,6 +2,8 @@
 
 Интерактивный плеер для визуализации данных айтрекинга (eye tracking) и кожно-гальванической реакции (GSR) с синхронизацией по времени.
 
+<img width="1920" height="1001" alt="1" src="https://github.com/user-attachments/assets/ae5f155c-facb-4e20-a60d-1f0a96563a87" />
+
 ## Возможности
 
 ### Визуализация Eye Tracking
